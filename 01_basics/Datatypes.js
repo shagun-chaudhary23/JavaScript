@@ -23,3 +23,88 @@ console.log(typeof"shagun");  // will print string
 //typeof prints the datatype 
 console.log(typeof undefined); // will print undifined cause it is a type in itself
 console.log(typeof null ) ; // this will print object , cause type of null is object or can say null is object 
+
+
+
+/*******************************  DataType Conversion **********************************************************/
+// JS is dynamically Typed language 
+/*converting to Number  */
+
+let score="33"
+
+//console.log(typeof score); //number
+
+let valueInNumber = Number(score)
+//console.log(typeof valueInNumber);
+
+// "33"=>33
+// "33abc"=>NaN  but type of NaN  is number type
+// true => 1;
+// false => 0;
+
+/*converting to Boolean */
+
+let isLoggedIn = 1
+let booleanIsLoggedIn= Boolean(isLoggedIn)
+//console.log(booleanLoggedIn); 
+
+// 1=> true
+// 0=> false
+// ""=> false
+// "shagun"=>false
+
+
+/*converting to String */
+
+let number=33
+let stringNumber=String(number)
+console.log(stringNumber);  
+
+// 33=>"33"
+// null=>"null"
+//abc3=>error
+//undefined=>"undefined"
+//true, false=>"true ", "false"
+
+
+//datatype summary
+/*It is mainly divided into two types:- Primitive and Non Primitive 
+difference is done based on how the data is being stored in memory and how they can be accessed 
+
+1. Primitive Datatypes:-
+They are in 7 types:
+1. String
+2. Number 
+3. Boolean 
+4. Null 
+5. Undefined 
+6. BigInt (so very big vaalues or scientific values )
+7. Symbol (it is used to make any value unique)
+
+
+
+2.Non Primitive Or Refenence Datatypes:
+those whose reference can be allocate din the memory directly 
+1. Array 
+2. Objects 
+3. Functions 
+
+const heros =["abc", "shagun", "gnz"] this is array type
+
+// anything under { } is object 
+{
+    name : "shagun"
+    age: 20
+}
+OR
+let myObj={
+    name : "shagun"
+    age: 20
+}
+
+// function , here using variable way 
+ const myFunction = function(){
+     console.log("Hello World")
+ }
+*/
+
