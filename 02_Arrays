@@ -1,0 +1,100 @@
+/*****************************Arrays*************************/
+// The Array object is a collection of multiple items under a single variable name
+// arrays are resizable
+// array elements can be accessed using indexing
+// the copy operation in arrays here created shallow copies , that means 
+// shallow copy of an object is a copy whose properties share the same reference as those of the the source object from which the copy was made 
+// in deep copy , the copies do not share the same reference
+
+
+
+// declaration of arrays
+
+const Arr=[0,1,2,3,4,5,6]
+
+// can conatin different type of data in single array 
+const Arr1=[0,1,2,3,4,5,6,"Shagun", "hello"]
+
+const Arr2= new Array(1,2,3,4)
+
+// using index to access elements 
+console.log(Arr1[2])//2
+
+/************Array Methods*************/
+
+Arr.push(7)// adds element at the end of the array
+console.log(Arr)//[0,1,2,3,4,5,6,7]
+
+Arr1.pop()// removes the last element of the array
+console.log(Arr1)//[0,1,2,3,4,5,6,"Shagun"]
+
+Arr.unshift(0)// adds element at the start of the array
+console.log(Arr)//[0,0,1,2,3,4,5,6,7]
+Arr.unshift(1,2,3)// adds multiple elements at the start of the array
+console.log(Arr)//[1,2,3,0,0,1,2,3,4,5,6,7]
+
+Arr.shift()// removes the first element of the array
+console.log(Arr)//[2,3,0,0,1,2,3,4,5,6,7]
+
+console.log(Arr.includes(3))//true
+console.log(Arr.indexOf(3))//1 , if the element does not exit then it returns -1
+
+const newArr=Arr.join() //adds all the elements of the array into a string and returns it
+console.log(newArr)//2,3,0,0,1,2,3,4,5,6,7
+console.log(typeof newArr)//string
+
+const newArr1=Arr.join(" ") //adds all the elements of the array into a string and returns it
+console.log(newArr1)//2 3 0 0 1 2 3 4 5 6 7
+console.log(typeof newArr1)//string
+
+//slice , splice 
+console.log("A ", Arr);
+const myn1=Arr.slice(2,5)// returns a new array from the original array starting from index 2 to index 5 (not including 5)
+
+console.log(myn1)//[0,0,1]
+console.log("B ", Arr); // original array is not modified Arr is still the same
+
+console.log(Arr)//[2,3,0,0,1,2,3,4,5,6,7]
+const myn2=Arr.splice(2,5)// removes 5 elements from the original array starting from index 2 and returns the removed elements in a new array
+console.log(myn2)//[0,0,1,2,3]
+console.log("C ", Arr); // original array is modified Arr is now [2,3,4,5,6,7]
+
+const marvel=["Ironman", "Spiderman", "Hulk", "Thor", "Captain America"]
+const dc=["Batman", "Superman", "Wonder Woman"]
+
+marvel.push(dc)
+console.log(marvel)//["Ironman", "Spiderman", "Hulk", "Thor", "Captain America", ["Batman", "Superman", "Wonder Woman"]]
+console.log(marvel[6][2])//Wonder Woman
+// but this way is a bit complicated so when we want to add two arrays
+//we can use concat method which is more simple and easy to understand
+
+// now currently marvel =["Ironman", "Spiderman", "Hulk", "Thor", "Captain America", ["Batman", "Superman", "Wonder Woman"]]
+const newMarvel=marvel.concat(dc)
+console.log(marvel)//["Ironman", "Spiderman", "Hulk", "Thor", "Captain America", ["Batman", "Superman", "Wonder]]
+console.log(newMarvel)//["Ironman", "Spiderman", "Hulk", "Thor", "Captain America", ["Batman", "Superman", "Wonder Woman"], "Batman", "Superman", "Wonder Woman"]
+
+// we use spread operator to add two arrays in a more simple way
+const a=[1,2,3,4]
+const b=[5,6,7,8]
+const c=[...a,...b]
+console.log(c)//[1,2,3,4,5,6,7,8]   
+
+const x=[1,2,3[4,5,6],7,[6,7,[4,5]]]
+const y=x.flat(2)// flattens the array upto 2 levels
+console.log(y)//[1,2,3,4,5,6,7,6,7,4,5]
+// const y=x.flat()// flattens the array to a single level
+//console.log(y)//[1,2,3,4,5,6,7,6,7,[4,5]]
+
+//const y=x.flat(infinity)// flattens the array to a single level
+//console.log(y)//[1,2,3,4,5,6,7,6,7,4,5]
+
+console.log(Array.isArray(x))//true
+console.log(Array.from("Shagun"))//["S", "h", "a", "g", "u", "n"]
+console.log(Array.from ({name:"Shagun"}))//[] empty array , we have to especify that we have to make the array from the object values or keys
+
+let score1 =100
+let score2 =200
+let score3 =300
+
+console.log(Array.of(score1, score2,score3));//[100, 200, 300] creates a new array from the given arguments
+
